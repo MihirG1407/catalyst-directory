@@ -1,0 +1,226 @@
+import React, { useState, useMemo } from 'react';
+import { Search, Briefcase, Code2, Filter, Users, Rocket } from 'lucide-react';
+import entrevcLogo from './assets/entrevc.png';
+import foundersData from './data/founders.json';
+import buildersData from './data/builders.json';
+import { Card, Badge } from './components/UI';
+
+function App() {
+  const [activeTab, setActiveTab] = useState('founders');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Founders Filters
+  const [fDomain, setFDomain] = useState('');
+  const [fStage, setFStage] = useState('');
+
+  // Builders Filters
+  const [bDomain, setBDomain] = useState('');
+
+  // Extract unique options for filters
+  const founderDomains = useMemo(() => [...new Set(foundersData.map(f => f.domain).filter(Boolean))].sort(), []);
+  const founderStages = useMemo(() => [...new Set(foundersData.map(f => f.stage).filter(Boolean))].sort(), []);
+
+  const builderDomains = useMemo(() => {
+    // functionalDomains might be comma separated or single string
+    // Let's assume simplest case or just map unique values
+    const all = buildersData.flatMap(b => b.functionalDomains ? b.functionalDomains.split(',').map(s => s.trim()) : []);
+    return [...new Set(all)].sort();
+  }, []);
+
+  const filteredFounders = useMemo(() => {
+    return foundersData.filter(item => {
+      const matchSearch = (
+        item.startupName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.name.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+      const matchDomain = fDomain ? item.domain === fDomain : true;
+      const matchStage = fStage ? item.stage === fStage : true;
+      return matchSearch && matchDomain && matchStage;
+    });
+  }, [searchQuery, fDomain, fStage]);
+
+  const filteredBuilders = useMemo(() => {
+    return buildersData.filter(item => {
+      const matchSearch = (
+        item.skills.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.name.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+      // For builders domain, check if the selected domain is in their list
+      const matchDomain = bDomain ? (item.functionalDomains && item.functionalDomains.includes(bDomain)) : true;
+      return matchSearch && matchDomain;
+    });
+  }, [searchQuery, bDomain]);
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-900">
+      {/* Header */}
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center gap-2">
+              <div className="bg-blue-600 text-white p-1.5 rounded-lg">
+                <Rocket size={20} />
+              </div>
+              <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-blue-500">
+                Catalyst Directory
+              </h1>
+            </div>
+            <div className="flex items-center">
+              <img src={entrevcLogo} alt="Entrevc Logo" className="h-12 w-auto object-contain" />
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        {/* Tab Toggle */}
+        <div className="flex justify-center mb-8">
+          <div className="bg-white p-1 rounded-xl border border-slate-200 shadow-sm inline-flex">
+            <button
+              onClick={() => setActiveTab('founders')}
+              className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium transition-all ${activeTab === 'founders'
+                ? 'bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-200'
+                : 'text-slate-600 hover:bg-slate-50'
+                }`}
+            >
+              <Users size={18} />
+              Founders
+            </button>
+            <button
+              onClick={() => setActiveTab('builders')}
+              className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium transition-all ${activeTab === 'builders'
+                ? 'bg-blue-50 text-blue-700 shadow-sm ring-1 ring-blue-200'
+                : 'text-slate-600 hover:bg-slate-50'
+                }`}
+            >
+              <Code2 size={18} />
+              Builders
+            </button>
+          </div>
+        </div>
+
+        {/* Controls */}
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-8">
+          <div className="flex flex-col md:flex-row gap-4">
+
+            {/* Search */}
+            <div className="flex-1 relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+              <input
+                type="text"
+                placeholder={activeTab === 'founders' ? "Search by startup name, desc..." : "Search by skills (e.g. Python)..."}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+              />
+            </div>
+
+            {/* Filters */}
+            <div className="flex gap-4 overflow-x-auto pb-1 md:pb-0">
+              {activeTab === 'founders' ? (
+                <>
+                  <select
+                    value={fDomain}
+                    onChange={(e) => setFDomain(e.target.value)}
+                    className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-600 focus:outline-none focus:border-blue-500"
+                  >
+                    <option value="">All Domains</option>
+                    {founderDomains.map(d => <option key={d} value={d}>{d}</option>)}
+                  </select>
+                  <select
+                    value={fStage}
+                    onChange={(e) => setFStage(e.target.value)}
+                    className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-600 focus:outline-none focus:border-blue-500"
+                  >
+                    <option value="">All Stages</option>
+                    {founderStages.map(s => <option key={s} value={s}>{s}</option>)}
+                  </select>
+                </>
+              ) : (
+                <select
+                  value={bDomain}
+                  onChange={(e) => setBDomain(e.target.value)}
+                  className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm text-slate-600 focus:outline-none focus:border-blue-500"
+                >
+                  <option value="">All Domains</option>
+                  {builderDomains.map(d => <option key={d} value={d}>{d}</option>)}
+                </select>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Results Info */}
+        <div className="mb-6 text-sm text-slate-500">
+          Showing {activeTab === 'founders' ? filteredFounders.length : filteredBuilders.length} {activeTab}
+        </div>
+
+        {/* Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {activeTab === 'founders' ? (
+            filteredFounders.map((item, idx) => (
+              <Card
+                key={idx}
+                type="founder"
+                title={item.startupName || "Stealth Startup"}
+                subtitle={item.name}
+                email={item.email}
+                meta={item.stage}
+                tags={[...item.functionalNeeds.split(',').filter(Boolean), item.domain].filter(Boolean)}
+              >
+                <p className="text-sm text-slate-600 mt-4 mb-4 line-clamp-4">
+                  {item.description}
+                </p>
+                {item.lookingFor && (
+                  <div className="text-xs text-slate-500 mt-2 bg-slate-50 p-2 rounded border border-slate-100">
+                    <span className="font-semibold text-slate-700">Looking for:</span> {item.lookingFor}
+                  </div>
+                )}
+              </Card>
+            ))
+          ) : (
+            filteredBuilders.map((item, idx) => (
+              <Card
+                key={idx}
+                type="builder"
+                title={item.name}
+                // subtitle={item.program} // Removed as requested
+                email={item.email}
+                tags={item.skills ? item.skills.split(',').filter(Boolean) : []}
+              >
+                <div className="mt-4 mb-4 space-y-2">
+                  {item.functionalDomains && (
+                    <div className="text-sm">
+                      <span className="text-slate-400 text-xs uppercase tracking-wider font-semibold block mb-1">Expertise</span>
+                      <div className="text-slate-700 font-medium">
+                        {item.functionalDomains}
+                      </div>
+                    </div>
+                  )}
+                  {item.preferredSector && (
+                    <div className="text-sm">
+                      <span className="text-slate-400 text-xs uppercase tracking-wider font-semibold block mb-1">Interested In</span>
+                      <div className="text-slate-600">
+                        {item.preferredSector}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </Card>
+            ))
+          )}
+        </div>
+
+        {/* Footer */}
+        <footer className="mt-12 text-center text-xs text-slate-400 pb-8">
+          <p>Professional use only. Please be respectful when contacting others.</p>
+        </footer>
+
+      </main>
+    </div>
+  );
+}
+
+export default App;
