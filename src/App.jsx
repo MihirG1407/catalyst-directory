@@ -1,9 +1,9 @@
-import React, { useState, useMemo } from 'react';
-import { Search, Briefcase, Code2, Filter, Users, Rocket } from 'lucide-react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Search, Briefcase, Code2, Filter, Users, Rocket, List, Heart, Trash2, Copy, Check } from 'lucide-react';
 import entrevcLogo from './assets/entrevc.png';
 import foundersData from './data/founders.json';
 import buildersData from './data/builders.json';
-import { Card, Badge } from './components/UI';
+import { Card, Badge, Modal } from './components/UI';
 
 function App() {
   const [activeTab, setActiveTab] = useState('founders');
@@ -12,6 +12,36 @@ function App() {
   // Founders Filters
   const [fDomain, setFDomain] = useState('');
   const [fStage, setFStage] = useState('');
+
+  // Wishlist State
+  const [savedEmails, setSavedEmails] = useState(() => {
+    const saved = localStorage.getItem('catalyst_wishlist');
+    return saved ? JSON.parse(saved) : [];
+  });
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem('catalyst_wishlist', JSON.stringify(savedEmails));
+  }, [savedEmails]);
+
+  const toggleSave = (email) => {
+    setSavedEmails(prev =>
+      prev.includes(email) ? prev.filter(e => e !== email) : [...prev, email]
+    );
+  };
+
+  const savedPeople = useMemo(() => {
+    const allPeople = [...foundersData, ...buildersData];
+    return allPeople.filter(p => savedEmails.includes(p.email));
+  }, [savedEmails]);
+
+  const copyEmails = () => {
+    const emailString = savedEmails.join(', ');
+    navigator.clipboard.writeText(emailString);
+    setIsCopied(true);
+    setTimeout(() => setIsCopied(false), 2000);
+  };
 
   // Builders Filters
   const [bDomain, setBDomain] = useState('');
@@ -66,7 +96,19 @@ function App() {
                 Catalyst Directory
               </h1>
             </div>
-            <div className="flex items-center">
+            <div className="flex items-center gap-4">
+              <button
+                onClick={() => setIsModalOpen(true)}
+                className="relative flex items-center gap-2 px-4 py-2 text-slate-600 hover:text-blue-700 hover:bg-blue-50 bg-white border border-slate-200 rounded-lg transition-all font-medium text-sm shadow-sm"
+              >
+                <Heart size={18} className={savedEmails.length > 0 ? "fill-red-500 text-red-500" : "text-slate-400"} />
+                <span>My Shortlist</span>
+                {savedEmails.length > 0 && (
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-[10px] font-bold text-white ml-1">
+                    {savedEmails.length}
+                  </span>
+                )}
+              </button>
               <img src={entrevcLogo} alt="Entrevc Logo" className="h-12 w-auto object-contain" />
             </div>
           </div>
@@ -169,6 +211,8 @@ function App() {
                 email={item.email}
                 meta={item.stage}
                 tags={[...item.functionalNeeds.split(',').filter(Boolean), item.domain].filter(Boolean)}
+                isSaved={savedEmails.includes(item.email)}
+                onToggleSave={() => toggleSave(item.email)}
               >
                 <p className="text-sm text-slate-600 mt-4 mb-4 line-clamp-4">
                   {item.description}
@@ -189,6 +233,8 @@ function App() {
                 // subtitle={item.program} // Removed as requested
                 email={item.email}
                 tags={item.skills ? item.skills.split(',').filter(Boolean) : []}
+                isSaved={savedEmails.includes(item.email)}
+                onToggleSave={() => toggleSave(item.email)}
               >
                 <div className="mt-4 mb-4 space-y-2">
                   {item.functionalDomains && (
@@ -217,6 +263,50 @@ function App() {
         <footer className="mt-12 text-center text-xs text-slate-400 pb-8">
           <p>Professional use only. Please be respectful when contacting others.</p>
         </footer>
+
+        <Modal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          title={`Your Wishlist (${savedEmails.length})`}
+        >
+          {savedEmails.length === 0 ? (
+            <div className="text-center py-8 text-slate-500">
+              <Heart size={48} className="mx-auto mb-4 text-slate-200" />
+              <p>No profiles saved yet.</p>
+              <p className="text-sm">Click the star icon on any card to add them here.</p>
+            </div>
+          ) : (
+            <>
+              <div className="flex justify-end mb-4">
+                <button
+                  onClick={copyEmails}
+                  className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
+                >
+                  {isCopied ? <Check size={16} /> : <Copy size={16} />}
+                  {isCopied ? 'Copied!' : 'Copy Emails'}
+                </button>
+              </div>
+
+              <div className="space-y-3">
+                {savedPeople.map((person, i) => (
+                  <div key={i} className="flex items-start justify-between p-3 rounded-lg border border-slate-100 bg-slate-50">
+                    <div className="overflow-hidden">
+                      <h4 className="font-medium text-slate-900 truncate">{person.name}</h4>
+                      <p className="text-xs text-slate-500 truncate">{person.startupName || "Builder"}</p>
+                      <p className="text-xs text-slate-400 truncate mt-0.5">{person.email}</p>
+                    </div>
+                    <button
+                      onClick={() => toggleSave(person.email)}
+                      className="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </Modal>
 
       </main>
     </div>
