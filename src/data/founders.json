@@ -308,5 +308,25 @@
     "domain": "SaaS ",
     "stage": "Prototype",
     "functionalNeeds": "Product, Marketing, Sales and Growth, Tech, Operations"
+  },
+  {
+    "name": "Dipak Agrawal",
+    "startupName": "Griha Solar",
+    "email": "p24dipak@iima.ac.in",
+    "description": "Griha Solar is a rooftop solar EPC focused on designing and installing reliable, end-to-end solar solutions for homes and small businesses. The company simplifies the solar journey by handling everything from system sizing and installation to DISCOM coordination and subsidies. Its aim is to make going solar a clear, trustworthy, and stress-free decision for customers.",
+    "lookingFor": "Founding Team Member",
+    "domain": "Consumer / D2C",
+    "stage": "Prototype",
+    "functionalNeeds": "Marketing, Operations"
+  },
+  {
+    "name": "Shubham Periwal",
+    "startupName": "JobsUPI",
+    "email": "p24shubhamp@iima.ac.in",
+    "description": "Building the quick commerce for jobs. Get any job, anywhere, in 60 minutes\n",
+    "lookingFor": "Consultant / Advisor / Mentor",
+    "domain": "AI / Deeptech",
+    "stage": "Pre-seed / Seed",
+    "functionalNeeds": "Tech"
   }
 ]

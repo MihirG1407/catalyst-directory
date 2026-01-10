@@ -238,5 +238,85 @@
     "preferredSector": "AI / Deeptech",
     "functionalDomains": "Product, Tech, Operations",
     "program": "PGPX"
+  },
+  {
+    "name": "Gowtham Babu",
+    "email": "in.gowthamb@gmail.com",
+    "skills": "Frontier Science & Technology Researcher, Expertise in Public Policy and Governance Innovation working for the State Planning Commission of Government of Tamil Nadu",
+    "preferredSector": "Consumer / D2C",
+    "functionalDomains": "Tech, ",
+    "program": "BPGP"
+  },
+  {
+    "name": "Ashwin Ambhore",
+    "email": "p25ashwin@iima.ac.in",
+    "skills": "Biotechnology ",
+    "preferredSector": "Any (Just want to get some startup exposure)",
+    "functionalDomains": "Sales and Growth",
+    "program": "PGP"
+  },
+  {
+    "name": "Harshit Singh",
+    "email": "bpgp25harshit@iima.ac.in",
+    "skills": "Tech Product Management with a previous background in software engineering and operations.",
+    "preferredSector": "Any (Just want to get some startup exposure)",
+    "functionalDomains": "Product, Tech, Operations",
+    "program": "BPGP"
+  },
+  {
+    "name": "Adarsh",
+    "email": "Bpgp25adarsh@iima.ac.in",
+    "skills": "Finance",
+    "preferredSector": "Fintech",
+    "functionalDomains": "Product, Marketing, Operations, Fund Raise",
+    "program": "BPGB"
+  },
+  {
+    "name": "Likesh",
+    "email": "p25likesh@iima.ac.in",
+    "skills": "Data Analysis, Research ",
+    "preferredSector": "Consumer / D2C",
+    "functionalDomains": "Marketing, Sales and Growth, Operations",
+    "program": "PGP"
+  },
+  {
+    "name": "Anvesh Raj",
+    "email": "p25anvesh@iima.ac.in",
+    "skills": "Technology consulting",
+    "preferredSector": "Any (Just want to get some startup exposure)",
+    "functionalDomains": "Product, Tech",
+    "program": "PGP"
+  },
+  {
+    "name": "Dipali Sahay",
+    "email": "bpgp25dipali@iima.ac.in",
+    "skills": "Tech and business ",
+    "preferredSector": "AI / Deeptech",
+    "functionalDomains": "Product, Marketing, Sales and Growth, Tech, Operations",
+    "program": "BPGP"
+  },
+  {
+    "name": "Chandana Jagata",
+    "email": "x25haric@iima.ac.in",
+    "skills": "Tech support, java, software",
+    "preferredSector": "Any (Just want to get some startup exposure)",
+    "functionalDomains": "Tech",
+    "program": "PGPX"
+  },
+  {
+    "name": "Sushant Gaurav",
+    "email": "bpgp25sushant@iima.ac.in",
+    "skills": "Tech ",
+    "preferredSector": "Any (Just want to get some startup exposure)",
+    "functionalDomains": "Product, Marketing, Sales and Growth, Tech, Operations",
+    "program": "BPGP"
+  },
+  {
+    "name": "Kamal Sood",
+    "email": "x25kamals@iima.ac.in",
+    "skills": "Finance - Chartered Accountant",
+    "preferredSector": "Any (Just want to get some startup exposure)",
+    "functionalDomains": "Product, Marketing, Sales and Growth, Operations, Finance",
+    "program": "PGPX"
   }
 ]
