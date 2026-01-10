@@ -31,9 +31,12 @@ export const Badge = ({ children, className = "" }) => {
     );
 };
 
-export const Card = ({ title, subtitle, email, tags, children, meta, type, isSaved, onToggleSave }) => {
+export const Card = ({ title, subtitle, email, tags, children, meta, type, isSaved, onToggleSave, onClick }) => {
     return (
-        <div className="bg-white rounded-lg border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-200 flex flex-col h-full group">
+        <div
+            onClick={onClick}
+            className={`bg-white rounded-lg border border-slate-200 shadow-sm flex flex-col h-full group ${onClick ? 'cursor-pointer hover:shadow-md transition-shadow duration-200' : ''}`}
+        >
             <div className="p-6 flex-1">
                 <div className="flex justify-between items-start mb-2">
                     <div className="pr-4">
@@ -43,7 +46,7 @@ export const Card = ({ title, subtitle, email, tags, children, meta, type, isSav
 
                     <button
                         onClick={(e) => {
-                            e.preventDefault();
+                            e.stopPropagation();
                             onToggleSave();
                         }}
                         className="p-1.5 -mt-1 -mr-1 rounded-full hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/20 shrink-0"
@@ -85,6 +88,7 @@ export const Card = ({ title, subtitle, email, tags, children, meta, type, isSav
                 </div>
                 <a
                     href={`mailto:${email}`}
+                    onClick={(e) => e.stopPropagation()}
                     className="flex items-center justify-center w-full px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-md transition-colors"
                 >
                     Send Mail

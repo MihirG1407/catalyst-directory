@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Search, Briefcase, Code2, Filter, Users, Rocket, List, Heart, Trash2, Copy, Check } from 'lucide-react';
+import { Search, Briefcase, Code2, Filter, Users, Rocket, List, Heart, Trash2, Copy, Check, Mail } from 'lucide-react';
 import entrevcLogo from './assets/entrevc.png';
 import iimaLogo from './assets/iima.svg';
 import foundersData from './data/founders.json';
@@ -20,6 +20,7 @@ function App() {
     return saved ? JSON.parse(saved) : [];
   });
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedItem, setSelectedItem] = useState(null);
   const [isCopied, setIsCopied] = useState(false);
 
   useEffect(() => {
@@ -218,6 +219,7 @@ function App() {
                 tags={[...item.functionalNeeds.split(',').filter(Boolean), item.domain].filter(Boolean)}
                 isSaved={savedEmails.includes(item.email)}
                 onToggleSave={() => toggleSave(item.email)}
+                onClick={() => setSelectedItem({ ...item, type: 'founder' })}
               >
                 <p className="text-sm text-slate-600 mt-4 mb-4 line-clamp-4">
                   {item.description}
@@ -240,6 +242,7 @@ function App() {
                 tags={item.skills ? item.skills.split(',').filter(Boolean) : []}
                 isSaved={savedEmails.includes(item.email)}
                 onToggleSave={() => toggleSave(item.email)}
+                onClick={() => setSelectedItem({ ...item, type: 'builder' })}
               >
                 <div className="mt-4 mb-4 space-y-2">
                   {item.functionalDomains && (
@@ -310,6 +313,103 @@ function App() {
                 ))}
               </div>
             </>
+          )}
+        </Modal>
+
+        {/* Detail View Modal */}
+        <Modal
+          isOpen={!!selectedItem}
+          onClose={() => setSelectedItem(null)}
+          title={selectedItem?.type === 'founder' ? (selectedItem?.startupName || "Startup Idea") : selectedItem?.name}
+        >
+          {selectedItem && (
+            <div className="space-y-6">
+              <div>
+                <div className="flex justify-between items-start">
+                  <div>
+                    <p className="text-lg font-medium text-slate-700">{selectedItem.type === 'founder' ? selectedItem.name : selectedItem.program}</p>
+                    <p className="text-sm text-slate-500">{selectedItem.email}</p>
+                  </div>
+                  <button
+                    onClick={() => toggleSave(selectedItem.email)}
+                    className="p-2 bg-slate-50 rounded-full hover:bg-slate-100"
+                  >
+                    <Heart size={20} className={savedEmails.includes(selectedItem.email) ? "fill-red-500 text-red-500" : "text-slate-400"} />
+                  </button>
+                </div>
+              </div>
+
+              {selectedItem.type === 'founder' ? (
+                <>
+                  <div>
+                    <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-2">About</h4>
+                    <p className="text-slate-700 whitespace-pre-wrap leading-relaxed">
+                      {selectedItem.description}
+                    </p>
+                  </div>
+
+                  <div className="flex gap-2 flex-wrap">
+                    <Badge className="bg-purple-100 text-purple-800 border-purple-200">{selectedItem.stage}</Badge>
+                    <Badge>{selectedItem.domain}</Badge>
+                  </div>
+
+                  {selectedItem.lookingFor && (
+                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-100">
+                      <h4 className="text-sm font-semibold text-blue-900 mb-1">Looking For</h4>
+                      <p className="text-blue-800">{selectedItem.lookingFor}</p>
+                    </div>
+                  )}
+
+                  {selectedItem.functionalNeeds && (
+                    <div>
+                      <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-2">Needs Help With</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedItem.functionalNeeds.split(',').filter(Boolean).map((tag, i) => (
+                          <Badge key={i}>{tag.trim()}</Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <>
+                  {selectedItem.skills && (
+                    <div>
+                      <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-2">Skills</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedItem.skills.split(',').filter(Boolean).map((tag, i) => (
+                          <Badge key={i}>{tag.trim()}</Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {selectedItem.functionalDomains && (
+                    <div>
+                      <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-2">Functional Expertise</h4>
+                      <p className="text-slate-700">{selectedItem.functionalDomains}</p>
+                    </div>
+                  )}
+
+                  {selectedItem.preferredSector && (
+                    <div className="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                      <h4 className="text-sm font-semibold text-slate-900 mb-1">Interested In</h4>
+                      <p className="text-slate-700">{selectedItem.preferredSector}</p>
+                    </div>
+                  )}
+                </>
+              )}
+
+              <div className="pt-6 border-t border-slate-100">
+                <a
+                  href={`mailto:${selectedItem.email}`}
+                  className="flex items-center justify-center w-full px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition-colors gap-2"
+                >
+                  <Mail size={18} />
+                  Send Mail
+                </a>
+              </div>
+            </div>
           )}
         </Modal>
 
