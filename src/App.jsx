@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Search, Briefcase, Code2, Filter, Users, Rocket, List, Heart, Trash2, Copy, Check } from 'lucide-react';
 import entrevcLogo from './assets/entrevc.png';
+import iimaLogo from './assets/iima.svg';
 import foundersData from './data/founders.json';
 import buildersData from './data/builders.json';
 import { Card, Badge, Modal } from './components/UI';
@@ -109,7 +110,11 @@ function App() {
                   </span>
                 )}
               </button>
-              <img src={entrevcLogo} alt="Entrevc Logo" className="h-12 w-auto object-contain" />
+              <div className="h-8 w-px bg-slate-200 mx-2 hidden md:block"></div>
+              <div className="flex items-center gap-3">
+                <img src={iimaLogo} alt="IIMA Logo" className="h-12 w-auto object-contain" />
+                <img src={entrevcLogo} alt="Entrevc Logo" className="h-10 w-auto object-contain" />
+              </div>
             </div>
           </div>
         </div>
